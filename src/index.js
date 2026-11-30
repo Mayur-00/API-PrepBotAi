@@ -6,7 +6,7 @@ dotenv.config();
 
 connectDb()
 .then(
-    app.listen(process.env.PORT || 8000, ()=>{
+    app.listen(process.env.PORT || 8080, ()=>{
          logger.info("⚙️  Server is running on port: " + process.env.PORT);
         
     })

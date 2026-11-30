@@ -65,12 +65,12 @@ const generateMcq = asyncHandler(async (req, res) => {
 
     // step 5 // logging and updating mcq usage via subscriptionService class's logUsage method 
 
- subscriptionService.logUsage(req.user._id, req.userSubscription._id, "mcq_generated")
+    subscriptionService.logUsage(req.user._id, req.userSubscription._id, "mcq_generated")
 
 
 
-// final setep : sending response
- 
+    // final setep : sending response
+
     res.status(200).json(
         new ApiResponse(
             200,
@@ -203,7 +203,7 @@ const deleteMcq = asyncHandler(async (req, res) => {
         throw new ApiError(400, "bad request");
     };
 
-  await Mcq.findOneAndDelete({ _id: id, owner: sessionUserId });
+    await Mcq.findOneAndDelete({ _id: id, owner: sessionUserId });
 
 
     res.status(200).json(
@@ -263,6 +263,11 @@ const search = asyncHandler(async (req, res) => {
 });
 
 const exportPdf = asyncHandler(async (req, res) => {
+    const sessionUserId = req.user._id;
+    if (!sessionUserId) {
+        throw new ApiError(400, "Not Authenticated")
+    };
+
     const { id } = req.query;
 
     if (!id) {
@@ -272,7 +277,7 @@ const exportPdf = asyncHandler(async (req, res) => {
         throw new ApiError(400, "Invalid MCQ id");
     };
 
-    const mcq = await Mcq.findById(id)
+    const mcq = await Mcq.findOne({ _id: id, owner: sessionUserId });
 
     if (!mcq) {
         throw new ApiError(404, "Mcq not Found")
@@ -286,8 +291,10 @@ const exportPdf = asyncHandler(async (req, res) => {
         throw new ApiError(500, AiResponse.message)
     };
 
-    exportMarkdownToPdf(AiResponse.data, mcq.title, res,req.user._id, req.userSubscription._id);
+    exportMarkdownToPdf(AiResponse.data, mcq.title, res, req.user._id, req.userSubscription._id);
 });
+
+
 
 
 module.exports = { generateMcq, getMcq, getAllMcqs, submitAttempt, deleteMcq, search, exportPdf };

@@ -2,14 +2,14 @@ const Razorpay = require("razorpay");
 const crypto = require("crypto");
 
 class razorpayService {
-    constructor(){
-       this.razorpay = new Razorpay({
-         key_id:process.env.RAZORPAY_KEY_ID,
-        key_secret: process.env.RAZORPAY_KEY_SECRET
-       });
+    constructor() {
+        this.razorpay = new Razorpay({
+            key_id: process.env.RAZORPAY_KEY_ID,
+            key_secret: process.env.RAZORPAY_KEY_SECRET
+        });
     }
 
-    
+
     async createPlan(planData) {
         try {
             const plan = await this.razorpay.plans.create({
@@ -28,7 +28,7 @@ class razorpayService {
         }
     }
 
-      async createCustomer(userData) {
+    async createCustomer(userData) {
         try {
             const customer = await this.razorpay.customers.create({
                 name: userData.username,
@@ -61,7 +61,7 @@ class razorpayService {
     }
 
 
-     async createOrder(amount, currency = 'INR', receipt = null) {
+    async createOrder(amount, currency = 'INR', receipt = null) {
         try {
             const order = await this.razorpay.orders.create({
                 amount: amount * 100, // Amount in paise
@@ -82,7 +82,7 @@ class razorpayService {
             .createHmac("sha256", process.env.RAZORPAY_KEY_SECRET)
             .update(body.toString())
             .digest("hex");
-        
+
         return expectedSignature === razorpaySignature;
     }
 
@@ -92,7 +92,7 @@ class razorpayService {
             .createHmac("sha256", process.env.RAZORPAY_WEBHOOK_SECRET)
             .update(payload)
             .digest("hex");
-        
+
         return expectedSignature === signature;
     }
 

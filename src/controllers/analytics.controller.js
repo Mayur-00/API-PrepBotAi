@@ -56,7 +56,7 @@ const getUserInfo = asyncHandler(async (req, res) => {
    if(!Attempts){
     throw new ApiError(404, "Attemps Not Found")
    }
-   if(mcqs === undefined ||!mcqs){
+   if(mcqs === undefined ){
     throw new ApiError(404, "An Error Occured")
    };
  if(stats.length > 0){

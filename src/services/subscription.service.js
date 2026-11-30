@@ -46,7 +46,7 @@ class subscriptionService {
             await subscription.save();
             return subscription;
         } catch (error) {
-            throw new Error(`Subscription creation failed: ${error.message}`);
+            return new Error(`Subscription creation failed: ${error.message}`);
         }
     };
 
@@ -82,7 +82,7 @@ class subscriptionService {
 
             return subscription;
         } catch (error) {
-            throw new Error(`Subscription activation failed: ${error.message}`);
+            return new Error(`Subscription activation failed: ${error.message}`);
         }
     };
 
@@ -105,7 +105,7 @@ class subscriptionService {
             await subscription.save();
             return subscription;
         } catch (error) {
-            throw new Error(`Subscription cancellation failed: ${error.message}`);
+            return new Error(`Subscription cancellation failed: ${error.message}`);
         }
     };
 
@@ -163,7 +163,7 @@ class subscriptionService {
 
             return expiredSubscriptions.length;
         } catch (error) {
-            throw new Error(`Expired subscription check failed: ${error.message}`);
+            return new Error(`Expired subscription check failed: ${error.message}`);
         }
     }
 
@@ -180,7 +180,7 @@ class subscriptionService {
 
             return user.currentSubscription;
         } catch (error) {
-            throw new Error(`Failed to get user subscription: ${error.message}`);
+            return new Error(`Failed to get user subscription: ${error.message}`);
         }
     }
 
@@ -199,7 +199,7 @@ class subscriptionService {
 
             return monthlySubscriptions.length;
         } catch (error) {
-            throw new Error(`Monthly usage reset failed: ${error.message}`);
+            return new Error(`Monthly usage reset failed: ${error.message}`);
         }
     }
 };

@@ -17,7 +17,7 @@ const createSubscriptionOrder = asyncHandler(async (req, res) => {
         throw new ApiError(404, "Plan Not Found");
     };
 
-    const subscription = await subscriptionService.createSubscription(sessionUserId, planId)
+    const subscription = await subscriptionService.createSubscription(sessionUserId, plan)
 
     const order = await razorpayService.createOrder(plan.price, plan.currency, `sub_${subscription._id}`);
 
@@ -63,11 +63,16 @@ const verifyPayment = asyncHandler(async (req, res) => {
     };
 
 
+
     payment.status = 'completed';
     payment.razorpayPaymentId = razorpay_payment_id;
     payment.razorpaySignature = razorpay_signature;
     payment.paymentDate = new Date();
     await payment.save();
+
+    if (!payment.user.equals(req.user._id)) {
+    throw new ApiError(404, "payment data not found");
+}   
 
     const subscription = await subscriptionService.activateSubscription(subscriptionId);
 

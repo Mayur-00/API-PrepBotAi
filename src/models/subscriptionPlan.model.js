@@ -23,11 +23,11 @@ const subscriptionPlanSchema = new mongoose.Schema(
         currency : {
             type : String,
             enum : ["INR", "USD"],
-            default : "USD",
+            default : "INR",
             required : true,
             uppercase: true
         },
-        billingCylcle : {
+        billingCycle : {
             type:String,
             enum : ["monthly", "yearly"],
             required : true,

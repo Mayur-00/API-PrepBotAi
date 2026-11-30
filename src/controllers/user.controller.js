@@ -5,7 +5,8 @@ const User = require("../models/user.model.js");
 const { validateUser, validateUserSignin } = require('../utils/validateUser.js');
 const Subscription = require("../models/subscription.model.js");
 const SubscriptionPlan = require("../models/subscriptionPlan.model.js");
-const jwt = require("jsonwebtoken")
+const jwt = require("jsonwebtoken");
+const Mcq = require("../models/mcq.model.js");
 
 
 const generateAccessTokenAndRefreshToken = async (userId) => {
@@ -235,6 +236,31 @@ const changeCurrentPassword = asyncHandler(async (req, res) => {
 
 });
 
+const deleteData = asyncHandler(async(req, res) => {
+     const sessionUserId = req.user._id;
+
+     if(!sessionUserId) {
+       throw new ApiError(400, "UnAuthenticated")
+     };
+
+ await Mcq.findByIDAndDelete(sessionUserId);
+ await Subscription.findOneAndDelete({user:sessionUserId});
+ await User.findByIdAndDelete(userSessionId);
+
+ const options = {
+      httpOnly: true,
+      secure: true
+   };
+
+   return res
+      .status(200)
+      .clearCookie("accessToken", options)
+      .clearCookie("refreshToken", options)
+      .json(new ApiResponse(200, {}, "user logged out successfully!"))
 
 
-module.exports = { register, login, refreshAccessToken, logoutUser, changeCurrentPassword, }
+});
+
+
+
+module.exports = { register, login, refreshAccessToken, logoutUser, changeCurrentPassword, deleteData }
