@@ -1,11 +1,11 @@
 
-FROM node:20
+FROM  node:22-alpine
 
-WORKDIR /src
+ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+RUN npm run ci
 
 COPY . .
 
