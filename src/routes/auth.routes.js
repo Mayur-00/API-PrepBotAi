@@ -9,6 +9,6 @@ router.post("/register", register);
 router.post("/login", login);
 router.post("/logoutUser",verifyJwt, logoutUser);
 router.get("/renewAccess", verifyJwt, refreshAccessToken);
-router.delete("/deleteUser", verify,deleteData );
+router.delete("/deleteUser", verifyJwt, deleteData );
 
 module.exports = router;
